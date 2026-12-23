@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.T. Firdous | EE406 Portfolio | Group G18</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Small additions for this page; the shared design is in style.css */
+    .hero-button {
+      display: inline-block;
+      margin-top: 28px;
+      border-radius: 8px;
+      padding: 12px 20px;
+      color: #061115;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 800;
+    }
+
+    .hero-button:hover,
+    .hero-button:focus-visible {
+      box-shadow: 0 10px 28px rgba(40, 216, 200, 0.28);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .log-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .log-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(21, 27, 35, 0.72);
+    }
+
+    .log-row summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .log-row summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .log-row summary::after {
+      content: "+";
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .log-row[open] summary::after {
+      content: "\2212";
+    }
+
+    .log-status {
+      color: var(--muted);
+    }
+
+    .log-body {
+      padding: 0 18px 18px;
+      color: #dce6ef;
+    }
+
+    .log-body ul {
+      margin: 0 0 12px;
+      padding-left: 1.15rem;
+    }
+
+    .log-body li + li {
+      margin-top: 8px;
+    }
+
+    .log-body p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* The menu sticks to the top on small screens, so keep headings clear of it */
+    @media (max-width: 940px) {
+      .content-section {
+        scroll-margin-top: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Go to top of page">
+      <span class="brand-mark">G18</span>
+      <span>
+        <strong>EE406 Portfolio</strong>
+        <small>Group G18</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#project">Project</a>
+      <a href="#team">Team</a>
+      <a href="#plan">Project plan</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#log">Weekly log</a>
+      <a href="https://thaariq19.github.io/Portfolio/">EE405 portfolio</a>
+    </nav>
+  </aside>
+
+  <main class="page-shell">
+    <section class="hero-section">
+      <div class="hero-content">
+        <p class="eyebrow">EE406 Undergraduate Project II</p>
+        <h1>M.T. FIRDOUS</h1>
+        <p class="hero-summary">
+          E/21/139, Department of Electrical and Electronic Engineering, University of Peradeniya
+        </p>
+        <a class="hero-button" href="https://thaariq19.github.io/Portfolio/">View my EE405 portfolio</a>
+      </div>
+
+      <img src="assets/thaariq-profile.jpg" alt="M.T. Firdous" class="hero-image" width="1280" height="1274">
+    </section>
+
+    <section class="content-section" id="project">
+      <div class="section-heading">
+        <p class="eyebrow">Project</p>
+        <h2>Representation-Level Structural Supervision</h2>
+      </div>
+      <p class="lead-text">
+        This project continues the Group G18 change detection work from EE405. Change detection compares satellite images of the same place taken at different times and marks what has changed. Our EE405 results showed limitations in locating the boundaries of changed regions precisely. In EE406 we study separate temporal feature representations for regions and for boundaries, with boundary supervision used only during training. We will test the framework on multiple public datasets using region, boundary and object-level metrics.
+      </p>
+    </section>
+
+    <section class="content-section" id="team">
+      <div class="section-heading">
+        <h2>Team</h2>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Group Members</h3>
+          <ul>
+            <li>M.T. Firdous</li>
+            <li>J.D.T. Perera</li>
+            <li>S.M.O.T. Samarakoon</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Main Supervisor</h3>
+          <p>Prof. Roshan Godaliyadda</p>
+        </article>
+
+        <article class="info-card">
+          <h3>Co-Supervisors</h3>
+          <ul>
+            <li>Prof. Vijitha Herath</li>
+            <li>Prof. Parakrama Ekanayake</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="plan">
+      <div class="section-heading">
+        <h2>Project plan</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="week-label">Weeks 1&ndash;3</span>
+          <p>Literature review on visual state-space, boundary-aware and foundation-model change detection, and analysis of the EE405 boundary localization limitations</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 2&ndash;4</span>
+          <p>Preparation of multiple public benchmarks and a unified evaluation pipeline (region, boundary, object-level metrics)</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 4&ndash;6</span>
+          <p>Separate temporal feature representations for region and boundary learning, and an adaptive multi-scale decoder with training-only boundary supervision</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 5&ndash;8</span>
+          <p>Implementation and initial training of the proposed framework</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 7&ndash;9</span>
+          <p>Evaluation of candidate temporal feature operators and cross-dataset generalization tests</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 9&ndash;11</span>
+          <p>Benchmarking against CNN, Transformer, edge-aware and Mamba-based models, efficiency profiling and ablation studies</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 11&ndash;12</span>
+          <p>Boundary localization, object-level correspondence and changed-area accuracy analysis with visualizations</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Weeks 12&ndash;14</span>
+          <p>Final report, research manuscript draft, code cleanup and final presentation</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="deliverables">
+      <div class="section-heading">
+        <h2>Deliverables</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="week-label">Week 3</span>
+          <p>Literature review summary and updated FYP 2 problem formulation</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 4</span>
+          <p>Standardized multi-dataset benchmark setup and unified evaluation scripts</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 6</span>
+          <p>Proposed system architecture and temporal representation design plan</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 8</span>
+          <p>Working implementation of the proposed framework</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 9</span>
+          <p>Experimental report on temporal operator selection and cross-dataset generalization</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 11</span>
+          <p>Comparative benchmark results, efficiency profiling summary and ablation findings</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 12</span>
+          <p>Boundary, object-level and changed-area evaluation results with visual comparisons</p>
+        </article>
+        <article class="timeline-item">
+          <span class="week-label">Week 14</span>
+          <p>Final report, documented source code repository, journal manuscript draft and presentation slides</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="log">
+      <div class="section-heading">
+        <h2>Weekly log</h2>
+      </div>
+
+      <div class="log-list">
+        <details class="log-row">
+          <summary><span class="week-label">Week 1</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Literature review on visual state-space, boundary-aware and foundation-model change detection, and analysis of the EE405 boundary localization limitations</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 2</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Literature review on visual state-space, boundary-aware and foundation-model change detection, and analysis of the EE405 boundary localization limitations</li>
+              <li>Preparation of multiple public benchmarks and a unified evaluation pipeline (region, boundary, object-level metrics)</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 3</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Literature review on visual state-space, boundary-aware and foundation-model change detection, and analysis of the EE405 boundary localization limitations</li>
+              <li>Preparation of multiple public benchmarks and a unified evaluation pipeline (region, boundary, object-level metrics)</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 4</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Preparation of multiple public benchmarks and a unified evaluation pipeline (region, boundary, object-level metrics)</li>
+              <li>Separate temporal feature representations for region and boundary learning, and an adaptive multi-scale decoder with training-only boundary supervision</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 5</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Separate temporal feature representations for region and boundary learning, and an adaptive multi-scale decoder with training-only boundary supervision</li>
+              <li>Implementation and initial training of the proposed framework</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 6</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Separate temporal feature representations for region and boundary learning, and an adaptive multi-scale decoder with training-only boundary supervision</li>
+              <li>Implementation and initial training of the proposed framework</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 7</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Implementation and initial training of the proposed framework</li>
+              <li>Evaluation of candidate temporal feature operators and cross-dataset generalization tests</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 8</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Implementation and initial training of the proposed framework</li>
+              <li>Evaluation of candidate temporal feature operators and cross-dataset generalization tests</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 9</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Evaluation of candidate temporal feature operators and cross-dataset generalization tests</li>
+              <li>Benchmarking against CNN, Transformer, edge-aware and Mamba-based models, efficiency profiling and ablation studies</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 10</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Benchmarking against CNN, Transformer, edge-aware and Mamba-based models, efficiency profiling and ablation studies</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 11</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Benchmarking against CNN, Transformer, edge-aware and Mamba-based models, efficiency profiling and ablation studies</li>
+              <li>Boundary localization, object-level correspondence and changed-area accuracy analysis with visualizations</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 12</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Boundary localization, object-level correspondence and changed-area accuracy analysis with visualizations</li>
+              <li>Final report, research manuscript draft, code cleanup and final presentation</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 13</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Final report, research manuscript draft, code cleanup and final presentation</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+        <details class="log-row">
+          <summary><span class="week-label">Week 14</span><span class="log-status">Planned</span></summary>
+          <div class="log-body">
+            <ul>
+              <li>Final report, research manuscript draft, code cleanup and final presentation</li>
+            </ul>
+            <p>Log added at the end of the week.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
